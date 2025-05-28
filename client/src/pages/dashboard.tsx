@@ -1,0 +1,198 @@
+import { useQuery } from "@tanstack/react-query";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import GoalCard from "@/components/goal-card";
+import ProgressRing from "@/components/progress-ring";
+import { Target, Bell, User } from "lucide-react";
+import { useEffect, useRef } from "react";
+
+interface DashboardProps {
+  onCreateGoal: () => void;
+}
+
+export default function Dashboard({ onCreateGoal }: DashboardProps) {
+  const chartRef = useRef<HTMLCanvasElement>(null);
+
+  const { data: goals = [] } = useQuery({
+    queryKey: ["/api/goals"],
+  });
+
+  const { data: stats } = useQuery({
+    queryKey: ["/api/analytics/stats"],
+  });
+
+  const { data: weeklyData = [] } = useQuery({
+    queryKey: ["/api/analytics/weekly"],
+  });
+
+  const activeGoals = goals.filter(goal => !goal.isCompleted);
+  const totalProgress = goals.length > 0 
+    ? Math.round(goals.reduce((sum, goal) => sum + goal.progress, 0) / goals.length)
+    : 0;
+
+  useEffect(() => {
+    if (chartRef.current && weeklyData.length > 0) {
+      const ctx = chartRef.current.getContext('2d');
+      if (!ctx) return;
+
+      // Simple line chart implementation
+      const canvas = chartRef.current;
+      const width = canvas.width;
+      const height = canvas.height;
+      const padding = 40;
+      
+      ctx.clearRect(0, 0, width, height);
+      
+      // Draw grid
+      ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padding + (height - 2 * padding) * i / 4;
+        ctx.beginPath();
+        ctx.moveTo(padding, y);
+        ctx.lineTo(width - padding, y);
+        ctx.stroke();
+      }
+
+      // Draw line
+      ctx.strokeStyle = 'hsl(99, 102, 241)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      
+      weeklyData.forEach((value, index) => {
+        const x = padding + (width - 2 * padding) * index / (weeklyData.length - 1);
+        const y = height - padding - (height - 2 * padding) * value / 100;
+        
+        if (index === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      });
+      
+      ctx.stroke();
+
+      // Draw points
+      ctx.fillStyle = 'hsl(99, 102, 241)';
+      weeklyData.forEach((value, index) => {
+        const x = padding + (width - 2 * padding) * index / (weeklyData.length - 1);
+        const y = height - padding - (height - 2 * padding) * value / 100;
+        
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+  }, [weeklyData]);
+
+  const getCurrentTime = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Good Morning";
+    if (hour < 17) return "Good Afternoon";
+    return "Good Evening";
+  };
+
+  return (
+    <div className="pb-20">
+      {/* Header */}
+      <div className="bg-gradient-to-r from-primary to-secondary text-white p-4 pt-12">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+              <Target className="w-4 h-4" />
+            </div>
+            <span className="font-semibold text-lg">GoalTracker</span>
+          </div>
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+              <Bell className="w-4 h-4" />
+            </div>
+            <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+              <User className="w-4 h-4" />
+            </div>
+          </div>
+        </div>
+        
+        <div className="mb-4">
+          <h1 className="text-xl font-bold mb-1">{getCurrentTime()}, Alex!</h1>
+          <p className="text-white/80 text-sm">Ready to crush your goals today?</p>
+        </div>
+      </div>
+
+      {/* Quick Stats */}
+      <div className="p-4 -mt-6 relative z-10">
+        <Card className="shadow-lg mb-6">
+          <CardContent className="p-4">
+            <h2 className="font-semibold text-gray-800 mb-4">Today's Progress</h2>
+            <div className="grid grid-cols-3 gap-4">
+              <div className="text-center">
+                <ProgressRing progress={totalProgress} size={64} />
+                <p className="text-xs text-gray-600 mt-2">Completed</p>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-primary mb-1">
+                  {stats?.activeGoals || activeGoals.length}
+                </div>
+                <p className="text-xs text-gray-600">Active Goals</p>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-secondary mb-1">
+                  {stats?.streak || 12}
+                </div>
+                <p className="text-xs text-gray-600">Day Streak</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Active Goals */}
+      <div className="px-4 mb-6">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="font-semibold text-gray-800">Active Goals</h2>
+          <Button variant="ghost" size="sm" className="text-primary">
+            View All
+          </Button>
+        </div>
+        
+        <div className="space-y-3">
+          {activeGoals.length === 0 ? (
+            <Card className="p-6 text-center">
+              <CardContent className="p-0">
+                <Target className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <h3 className="font-medium text-gray-800 mb-2">No active goals</h3>
+                <p className="text-sm text-gray-500 mb-4">
+                  Create your first goal to start tracking your progress
+                </p>
+                <Button onClick={onCreateGoal} className="bg-primary hover:bg-primary/90">
+                  Create Goal
+                </Button>
+              </CardContent>
+            </Card>
+          ) : (
+            activeGoals.slice(0, 3).map((goal) => (
+              <GoalCard key={goal.id} goal={goal} />
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* Weekly Overview */}
+      {weeklyData.length > 0 && (
+        <div className="px-4 mb-6">
+          <h2 className="font-semibold text-gray-800 mb-4">Weekly Overview</h2>
+          <Card className="shadow-md">
+            <CardContent className="p-4">
+              <canvas 
+                ref={chartRef}
+                width={300} 
+                height={150}
+                className="w-full h-auto"
+              />
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}
