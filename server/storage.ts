@@ -1,4 +1,6 @@
 import { users, goals, chatMessages, type User, type InsertUser, type Goal, type InsertGoal, type ChatMessage, type InsertChatMessage } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // User methods
@@ -19,99 +21,80 @@ export interface IStorage {
   clearChatHistory(): Promise<void>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private goals: Map<number, Goal>;
-  private chatMessages: Map<number, ChatMessage>;
-  private currentUserId: number;
-  private currentGoalId: number;
-  private currentChatId: number;
-
-  constructor() {
-    this.users = new Map();
-    this.goals = new Map();
-    this.chatMessages = new Map();
-    this.currentUserId = 1;
-    this.currentGoalId = 1;
-    this.currentChatId = 1;
-  }
-
-  // User methods
+export class DatabaseStorage implements IStorage {
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentUserId++;
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
     return user;
   }
 
-  // Goal methods
   async createGoal(insertGoal: InsertGoal): Promise<Goal> {
-    const id = this.currentGoalId++;
-    const goal: Goal = {
-      ...insertGoal,
-      id,
-      progress: insertGoal.progress || 0,
-      isCompleted: insertGoal.isCompleted || false,
-      createdAt: new Date().toISOString(),
-    };
-    this.goals.set(id, goal);
+    const [goal] = await db
+      .insert(goals)
+      .values({
+        ...insertGoal,
+        description: insertGoal.description || null,
+        progress: insertGoal.progress || 0,
+        isCompleted: insertGoal.isCompleted || false,
+        createdAt: new Date().toISOString(),
+      })
+      .returning();
     return goal;
   }
 
   async getGoals(): Promise<Goal[]> {
-    return Array.from(this.goals.values()).sort(
-      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
-    );
+    return await db.select().from(goals).orderBy(goals.createdAt);
   }
 
   async getGoal(id: number): Promise<Goal | undefined> {
-    return this.goals.get(id);
+    const [goal] = await db.select().from(goals).where(eq(goals.id, id));
+    return goal || undefined;
   }
 
   async updateGoal(id: number, updates: Partial<InsertGoal>): Promise<Goal | undefined> {
-    const existingGoal = this.goals.get(id);
-    if (!existingGoal) return undefined;
-
-    const updatedGoal: Goal = { ...existingGoal, ...updates };
-    this.goals.set(id, updatedGoal);
-    return updatedGoal;
+    const [goal] = await db
+      .update(goals)
+      .set(updates)
+      .where(eq(goals.id, id))
+      .returning();
+    return goal || undefined;
   }
 
   async deleteGoal(id: number): Promise<boolean> {
-    return this.goals.delete(id);
+    const result = await db.delete(goals).where(eq(goals.id, id));
+    return (result.rowCount || 0) > 0;
   }
 
-  // Chat methods
   async createChatMessage(insertMessage: InsertChatMessage): Promise<ChatMessage> {
-    const id = this.currentChatId++;
-    const message: ChatMessage = {
-      ...insertMessage,
-      id,
-      timestamp: new Date().toISOString(),
-    };
-    this.chatMessages.set(id, message);
+    const [message] = await db
+      .insert(chatMessages)
+      .values({
+        ...insertMessage,
+        timestamp: new Date().toISOString(),
+      })
+      .returning();
     return message;
   }
 
   async getChatMessages(): Promise<ChatMessage[]> {
-    return Array.from(this.chatMessages.values()).sort(
-      (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
-    );
+    return await db.select().from(chatMessages).orderBy(chatMessages.timestamp);
   }
 
   async clearChatHistory(): Promise<void> {
-    this.chatMessages.clear();
+    await db.delete(chatMessages);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
