@@ -79,31 +79,40 @@ export default function AnaChat() {
 
   return (
     <div className="flex flex-col h-screen">
-      {/* Chat Header */}
-      <div className="bg-gradient-to-r from-secondary to-primary text-white p-4 pt-12">
-        <div className="flex items-center space-x-3">
-          <img 
-            src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
-            alt="Ana AI Assistant" 
-            className="w-12 h-12 rounded-full object-cover border-2 border-white/30"
-          />
-          <div>
-            <h3 className="font-semibold">Ana</h3>
-            <p className="text-sm text-white/80">Your AI Goal Coach</p>
+      {/* Chat Header - Space Ana */}
+      <div className="relative p-4 pt-12 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-secondary/30 via-primary/20 to-accent/20 backdrop-blur-sm"></div>
+        <div className="relative z-10">
+          <div className="flex items-center space-x-3">
+            <div className="relative">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center border-2 border-secondary/50 shadow-lg">
+                <span className="text-2xl">👩‍🚀</span>
+              </div>
+              <div className="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full flex items-center justify-center border-2 border-card">
+                <span className="text-xs">✨</span>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold text-foreground flex items-center gap-2">
+                Ana 
+                <span className="text-sm">🌟</span>
+              </h3>
+              <p className="text-sm text-muted-foreground">Your Space Goal Coach</p>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Chat Messages */}
-      <div className="flex-1 p-4 space-y-4 overflow-y-auto bg-gray-50 chat-scroll">
+      {/* Chat Messages - Space themed */}
+      <div className="flex-1 p-4 space-y-4 overflow-y-auto chat-scroll" style={{ background: 'transparent' }}>
         {messages.length === 0 ? (
           <div className="text-center py-8">
-            <div className="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4">
-              <Target className="w-8 h-8 text-white" />
+            <div className="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-secondary/30">
+              <span className="text-2xl">👩‍🚀</span>
             </div>
-            <h3 className="font-medium text-gray-800 mb-2">Start a conversation with Ana</h3>
-            <p className="text-sm text-gray-500 mb-4">
-              Ask about your goals, get motivation, or request tips
+            <h3 className="font-medium text-foreground mb-2">Start a conversation with Ana 🚀</h3>
+            <p className="text-sm text-muted-foreground mb-4">
+              Ask about your goals, get space mission tips, or request motivation!
             </p>
           </div>
         ) : (
@@ -115,23 +124,21 @@ export default function AnaChat() {
               }`}
             >
               {!msg.isFromUser && (
-                <img 
-                  src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150"
-                  alt="Ana" 
-                  className="w-8 h-8 rounded-full object-cover"
-                />
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center border border-secondary/50">
+                  <span className="text-sm">👩‍🚀</span>
+                </div>
               )}
               <div
-                className={`rounded-2xl p-3 shadow-sm max-w-xs ${
+                className={`rounded-2xl p-3 shadow-lg max-w-xs backdrop-blur-sm border ${
                   msg.isFromUser
-                    ? "bg-primary text-white rounded-tr-sm"
-                    : "bg-white text-gray-800 rounded-tl-sm"
+                    ? "bg-primary/80 text-white rounded-tr-sm border-primary/30"
+                    : "bg-card/80 text-foreground rounded-tl-sm border-border/30"
                 }`}
               >
                 <p className="text-sm">{msg.message}</p>
                 <span
                   className={`text-xs mt-1 block ${
-                    msg.isFromUser ? "text-primary-200" : "text-gray-500"
+                    msg.isFromUser ? "text-primary-200" : "text-muted-foreground"
                   }`}
                 >
                   {formatTime(msg.timestamp)}
@@ -143,16 +150,14 @@ export default function AnaChat() {
 
         {isTyping && (
           <div className="flex items-start space-x-2">
-            <img 
-              src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150"
-              alt="Ana" 
-              className="w-8 h-8 rounded-full object-cover"
-            />
-            <div className="bg-white rounded-2xl rounded-tl-sm p-3 shadow-sm">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center border border-secondary/50">
+              <span className="text-sm">👩‍🚀</span>
+            </div>
+            <div className="bg-card/80 backdrop-blur-sm rounded-2xl rounded-tl-sm p-3 shadow-lg border border-border/30">
               <div className="flex space-x-1">
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
+                <div className="w-2 h-2 bg-accent rounded-full animate-bounce"></div>
+                <div className="w-2 h-2 bg-accent rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
+                <div className="w-2 h-2 bg-accent rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
               </div>
             </div>
           </div>
@@ -178,23 +183,24 @@ export default function AnaChat() {
         )}
       </div>
 
-      {/* Chat Input */}
-      <div className="p-4 bg-white border-t">
+      {/* Chat Input - Space themed */}
+      <div className="p-4 bg-card/20 backdrop-blur-lg border-t border-border/30">
         <div className="flex items-center space-x-3">
           <Input
             type="text"
-            placeholder="Type a message to Ana..."
+            placeholder="Send Ana a space transmission... 🚀"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyPress={handleKeyPress}
-            className="flex-1 rounded-full"
+            className="flex-1 rounded-full bg-input/50 backdrop-blur-sm border-border/50 text-foreground placeholder:text-muted-foreground"
             disabled={sendMessageMutation.isPending}
           />
           <Button
             onClick={handleSendMessage}
             size="sm"
-            className="bg-primary hover:bg-primary/90 rounded-full p-2"
+            className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 rounded-full p-2 border border-primary/30"
             disabled={!message.trim() || sendMessageMutation.isPending}
+            style={{ boxShadow: '0 0 20px rgba(120, 120, 255, 0.3)' }}
           >
             <Send className="w-4 h-4" />
           </Button>

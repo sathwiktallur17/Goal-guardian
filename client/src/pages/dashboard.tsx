@@ -94,28 +94,31 @@ export default function Dashboard({ onCreateGoal }: DashboardProps) {
 
   return (
     <div className="pb-20">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-secondary text-white p-4 pt-12">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-              <Target className="w-4 h-4" />
+      {/* Header - Space themed */}
+      <div className="relative p-4 pt-12 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/20 backdrop-blur-sm"></div>
+        <div className="relative z-10">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-primary/30 backdrop-blur-sm rounded-full flex items-center justify-center border border-primary/50">
+                <Target className="w-4 h-4 text-primary" />
+              </div>
+              <span className="font-semibold text-lg text-foreground">🚀 SpaceGoals</span>
             </div>
-            <span className="font-semibold text-lg">GoalTracker</span>
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-accent/30 backdrop-blur-sm rounded-full flex items-center justify-center border border-accent/50">
+                <Bell className="w-4 h-4 text-accent" />
+              </div>
+              <div className="w-8 h-8 bg-secondary/30 backdrop-blur-sm rounded-full flex items-center justify-center border border-secondary/50">
+                <User className="w-4 h-4 text-secondary" />
+              </div>
+            </div>
           </div>
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-              <Bell className="w-4 h-4" />
-            </div>
-            <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-              <User className="w-4 h-4" />
-            </div>
+          
+          <div className="mb-4">
+            <h1 className="text-xl font-bold mb-1 text-foreground">{getCurrentTime()}, Astronaut! 🌟</h1>
+            <p className="text-muted-foreground text-sm">Ready to launch your goals into orbit?</p>
           </div>
-        </div>
-        
-        <div className="mb-4">
-          <h1 className="text-xl font-bold mb-1">{getCurrentTime()}, Alex!</h1>
-          <p className="text-white/80 text-sm">Ready to crush your goals today?</p>
         </div>
       </div>
 

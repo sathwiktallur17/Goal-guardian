@@ -60,6 +60,8 @@ export class MemStorage implements IStorage {
     const goal: Goal = {
       ...insertGoal,
       id,
+      progress: insertGoal.progress || 0,
+      isCompleted: insertGoal.isCompleted || false,
       createdAt: new Date().toISOString(),
     };
     this.goals.set(id, goal);

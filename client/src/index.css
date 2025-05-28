@@ -3,30 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --background: 248 250 252; /* #F8FAFC */
-  --foreground: 30 41 59; /* #1E293B */
-  --muted: 248 250 252; /* #F8FAFC */
-  --muted-foreground: 100 116 139; /* #64748B */
-  --popover: 255 255 255; /* #FFFFFF */
-  --popover-foreground: 30 41 59; /* #1E293B */
-  --card: 255 255 255; /* #FFFFFF */
-  --card-foreground: 30 41 59; /* #1E293B */
-  --border: 226 232 240; /* #E2E8F0 */
-  --input: 226 232 240; /* #E2E8F0 */
-  --primary: 99 102 241; /* #6366F1 */
-  --primary-foreground: 248 250 252; /* #F8FAFC */
-  --secondary: 236 72 153; /* #EC4899 */
+  /* Space Theme Colors */
+  --background: 10 10 20; /* #0A0A14 - Deep space */
+  --foreground: 255 255 255; /* #FFFFFF - White text */
+  --muted: 30 30 50; /* #1E1E32 - Dark purple */
+  --muted-foreground: 160 160 180; /* #A0A0B4 - Light gray */
+  --popover: 20 20 35; /* #141423 - Dark popup */
+  --popover-foreground: 255 255 255; /* #FFFFFF */
+  --card: 25 25 40; /* #191928 - Card background */
+  --card-foreground: 255 255 255; /* #FFFFFF */
+  --border: 60 60 80; /* #3C3C50 - Border */
+  --input: 40 40 60; /* #28283C - Input background */
+  --primary: 120 120 255; /* #7878FF - Bright blue */
+  --primary-foreground: 255 255 255; /* #FFFFFF */
+  --secondary: 255 100 150; /* #FF6496 - Pink */
   --secondary-foreground: 255 255 255; /* #FFFFFF */
-  --accent: 16 185 129; /* #10B981 */
-  --accent-foreground: 255 255 255; /* #FFFFFF */
-  --destructive: 239 68 68; /* #EF4444 */
+  --accent: 100 255 200; /* #64FFC8 - Mint green */
+  --accent-foreground: 0 0 0; /* #000000 */
+  --destructive: 255 80 80; /* #FF5050 */
   --destructive-foreground: 255 255 255; /* #FFFFFF */
-  --ring: 99 102 241; /* #6366F1 */
-  --radius: 0.75rem;
+  --ring: 120 120 255; /* #7878FF */
+  --radius: 1rem;
   
-  /* Additional theme colors */
-  --gray-light: 248 250 252; /* #F8FAFC */
-  --gray-dark: 30 41 59; /* #1E293B */
+  /* Space gradients */
+  --space-gradient: linear-gradient(135deg, #0F0F23 0%, #1A1A2E 50%, #16213E 100%);
+  --nebula-gradient: linear-gradient(45deg, #7B68EE 0%, #9370DB 50%, #BA55D3 100%);
+  --star-glow: 0 0 20px rgba(255, 255, 255, 0.5);
 }
 
 .dark {
@@ -57,8 +59,36 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased text-foreground;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--space-gradient);
+    min-height: 100vh;
+  }
+
+  /* Space background with stars */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(2px 2px at 160px 30px, rgba(255,255,255,0.9), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: stars 20s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @keyframes stars {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-100px); }
   }
 }
 
