@@ -195,13 +195,13 @@ export default function AnaChat() {
             onChange={(e) => setMessage(e.target.value)}
             onKeyPress={handleKeyPress}
             className="flex-1 rounded-full bg-input/50 backdrop-blur-sm border-border/50 text-foreground placeholder:text-muted-foreground"
-            disabled={sendMessage.isPending}
+            disabled={sendMessageMutation.isPending}
           />
           <Button
             onClick={handleSendMessage}
             size="sm"
             className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 rounded-full p-2 border border-primary/30"
-            disabled={!message.trim() || sendMessage.isPending}
+            disabled={!message.trim() || sendMessageMutation.isPending}
             style={{ boxShadow: '0 0 20px rgba(120, 120, 255, 0.3)' }}
           >
             <Send className="w-4 h-4" />
