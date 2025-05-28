@@ -56,9 +56,9 @@ export default function AnaChat() {
   };
 
   const quickActions = [
-    { label: "📊 Show Progress", action: "show progress" },
-    { label: "💡 Get Tips", action: "give me tips" },
-    { label: "🎯 Set Reminder", action: "set reminder" },
+    { label: "🚀 Mission Status", action: "show my mission progress" },
+    { label: "⭐ Get Tips", action: "give me mission tips" },
+    { label: "🎯 Set Alert", action: "set mission reminder" },
   ];
 
   const handleQuickAction = (action: string) => {
@@ -78,26 +78,28 @@ export default function AnaChat() {
   };
 
   return (
-    <div className="flex flex-col h-screen">
-      {/* Chat Header - Space Ana */}
-      <div className="relative p-4 pt-12 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-secondary/30 via-primary/20 to-accent/20 backdrop-blur-sm"></div>
+    <div className="flex flex-col h-screen bg-background">
+      {/* Chat Header - Enhanced Space Ana */}
+      <div className="relative p-4 pt-12 overflow-hidden border-b border-border/30">
+        <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 via-primary/15 to-accent/15 backdrop-blur-md"></div>
         <div className="relative z-10">
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-4">
             <div className="relative">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center border-2 border-secondary/50 shadow-lg">
-                <span className="text-2xl">👩‍🚀</span>
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-secondary via-primary to-accent flex items-center justify-center border-2 border-white/20 shadow-2xl animate-pulse-glow">
+                <span className="text-3xl">👩‍🚀</span>
               </div>
-              <div className="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full flex items-center justify-center border-2 border-card">
-                <span className="text-xs">✨</span>
+              <div className="absolute -top-1 -right-1 w-5 h-5 bg-accent rounded-full flex items-center justify-center border-2 border-background shadow-lg">
+                <span className="text-xs animate-ping">✨</span>
               </div>
+              <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-primary rounded-full animate-pulse"></div>
             </div>
             <div>
-              <h3 className="font-semibold text-foreground flex items-center gap-2">
-                Ana 
-                <span className="text-sm">🌟</span>
+              <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
+                Commander Ana 
+                <span className="text-base animate-bounce">🌟</span>
               </h3>
-              <p className="text-sm text-muted-foreground">Your Space Goal Coach</p>
+              <p className="text-sm text-muted-foreground">Mission Control • Space Goal Command</p>
+              <p className="text-xs text-accent">● Online & Ready</p>
             </div>
           </div>
         </div>
@@ -193,13 +195,13 @@ export default function AnaChat() {
             onChange={(e) => setMessage(e.target.value)}
             onKeyPress={handleKeyPress}
             className="flex-1 rounded-full bg-input/50 backdrop-blur-sm border-border/50 text-foreground placeholder:text-muted-foreground"
-            disabled={sendMessageMutation.isPending}
+            disabled={sendMessage.isPending}
           />
           <Button
             onClick={handleSendMessage}
             size="sm"
             className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 rounded-full p-2 border border-primary/30"
-            disabled={!message.trim() || sendMessageMutation.isPending}
+            disabled={!message.trim() || sendMessage.isPending}
             style={{ boxShadow: '0 0 20px rgba(120, 120, 255, 0.3)' }}
           >
             <Send className="w-4 h-4" />
