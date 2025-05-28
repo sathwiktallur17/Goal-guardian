@@ -10,7 +10,7 @@ export interface AnaResponse {
 
 export async function getAnaResponse(userMessage: string, goals: any[], chatHistory: any[]): Promise<AnaResponse> {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
     
     const prompt = `You are Ana, a space mission commander and AI goal coach. You help astronauts (users) achieve their goals on their journey through space. You are warm, encouraging, and speak like a confident space commander who cares deeply about her crew.
 
@@ -72,7 +72,7 @@ IMPORTANT: Respond with ONLY a JSON object, no other text:
 
 export async function generateDailyCheckIn(goals: any[]): Promise<string> {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
     
     const prompt = `As Ana, generate a personalized daily check-in message for a user with these goals: ${JSON.stringify(goals)}. 
     Be warm, encouraging, and ask about their progress. Keep it conversational and under 100 words.`;
