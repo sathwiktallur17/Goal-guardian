@@ -41,10 +41,7 @@ export default function BottomNavigation({ activeTab, onTabChange }: BottomNavig
                 {item.label}
               </span>
               
-              {/* Notification dot for Ana tab */}
-              {item.id === "ana" && (
-                <div className="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full" />
-              )}
+
             </button>
           );
         })}
