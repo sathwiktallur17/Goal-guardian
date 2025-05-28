@@ -103,7 +103,7 @@ export default function Dashboard({ onCreateGoal }: DashboardProps) {
               <div className="w-8 h-8 bg-primary/30 backdrop-blur-sm rounded-full flex items-center justify-center border border-primary/50">
                 <Target className="w-4 h-4 text-primary" />
               </div>
-              <span className="font-semibold text-lg text-foreground">🚀 SpaceGoals</span>
+              <span className="font-semibold text-lg text-foreground">My PA</span>
             </div>
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-accent/30 backdrop-blur-sm rounded-full flex items-center justify-center border border-accent/50">
@@ -116,12 +116,11 @@ export default function Dashboard({ onCreateGoal }: DashboardProps) {
           </div>
           
           <div className="mb-4">
-            <h1 className="text-xl font-bold mb-1 text-foreground">{getCurrentTime()}, Astronaut! 🌟</h1>
+            <h1 className="text-xl font-bold mb-1 text-foreground">{getCurrentTime()}, boss</h1>
             <p className="text-muted-foreground text-sm">Ready to launch your goals into orbit?</p>
           </div>
         </div>
       </div>
-
       {/* Quick Stats */}
       <div className="p-4 -mt-6 relative z-10">
         <Card className="shadow-lg mb-6">
@@ -148,7 +147,6 @@ export default function Dashboard({ onCreateGoal }: DashboardProps) {
           </CardContent>
         </Card>
       </div>
-
       {/* Active Goals */}
       <div className="px-4 mb-6">
         <div className="flex justify-between items-center mb-4">
@@ -179,7 +177,6 @@ export default function Dashboard({ onCreateGoal }: DashboardProps) {
           )}
         </div>
       </div>
-
       {/* Weekly Overview */}
       {weeklyData.length > 0 && (
         <div className="px-4 mb-6">
