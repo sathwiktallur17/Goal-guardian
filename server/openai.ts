@@ -1,9 +1,6 @@
-import OpenAI from "openai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
-// the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
-const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "default_key" 
-});
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "default_key");
 
 export interface AnaResponse {
   message: string;
@@ -13,7 +10,9 @@ export interface AnaResponse {
 
 export async function getAnaResponse(userMessage: string, goals: any[], chatHistory: any[]): Promise<AnaResponse> {
   try {
-    const systemPrompt = `You are Ana de Armas, an AI goal coach and motivational assistant. You are warm, encouraging, personable, and genuinely care about helping users achieve their goals. 
+    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    
+    const prompt = `You are Ana de Armas, an AI goal coach and motivational assistant. You are warm, encouraging, personable, and genuinely care about helping users achieve their goals. 
 
 Your personality:
 - Warm and encouraging, like a supportive friend
@@ -26,6 +25,8 @@ Your personality:
 Current user goals: ${JSON.stringify(goals)}
 Recent chat history: ${JSON.stringify(chatHistory.slice(-5))}
 
+User message: "${userMessage}"
+
 Respond with helpful guidance, motivation, and practical suggestions. Keep responses conversational and personal.
 
 Respond in JSON format with:
@@ -35,25 +36,30 @@ Respond in JSON format with:
   "suggestions": ["suggestion1", "suggestion2", "suggestion3"]
 }`;
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o",
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userMessage }
-      ],
-      response_format: { type: "json_object" },
-      max_tokens: 500,
-    });
-
-    const result = JSON.parse(response.choices[0].message.content || "{}");
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    const text = response.text();
+    
+    // Try to parse JSON response
+    let parsedResult;
+    try {
+      parsedResult = JSON.parse(text);
+    } catch {
+      // If parsing fails, create a structured response
+      parsedResult = {
+        message: text || "I'm here to help you achieve your goals! How can I support you today?",
+        encouragement: "You've got this! 💪",
+        suggestions: ["Set a small daily goal", "Track your progress", "Celebrate small wins"]
+      };
+    }
     
     return {
-      message: result.message || "I'm here to help you achieve your goals! How can I support you today?",
-      encouragement: result.encouragement || "You've got this! 💪",
-      suggestions: result.suggestions || ["Set a small daily goal", "Track your progress", "Celebrate small wins"]
+      message: parsedResult.message || "I'm here to help you achieve your goals! How can I support you today?",
+      encouragement: parsedResult.encouragement || "You've got this! 💪",
+      suggestions: parsedResult.suggestions || ["Set a small daily goal", "Track your progress", "Celebrate small wins"]
     };
   } catch (error) {
-    console.error("OpenAI API error:", error);
+    console.error("Gemini API error:", error);
     return {
       message: "I'm having trouble connecting right now, but I'm still here to support you! How are your goals going today?",
       encouragement: "Keep pushing forward! 🌟",
@@ -64,18 +70,18 @@ Respond in JSON format with:
 
 export async function generateDailyCheckIn(goals: any[]): Promise<string> {
   try {
+    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    
     const prompt = `As Ana, generate a personalized daily check-in message for a user with these goals: ${JSON.stringify(goals)}. 
     Be warm, encouraging, and ask about their progress. Keep it conversational and under 100 words.`;
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o",
-      messages: [{ role: "user", content: prompt }],
-      max_tokens: 150,
-    });
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    const text = response.text();
 
-    return response.choices[0].message.content || "Good morning! How are you feeling about your goals today?";
+    return text || "Good morning! How are you feeling about your goals today?";
   } catch (error) {
-    console.error("OpenAI API error:", error);
+    console.error("Gemini API error:", error);
     return "Good morning! I'm excited to hear about your progress today. How are your goals coming along?";
   }
 }
