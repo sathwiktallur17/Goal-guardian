@@ -174,7 +174,7 @@ export default function AnaChat() {
                 variant="outline"
                 size="sm"
                 onClick={() => handleQuickAction(action.action)}
-                className="text-xs bg-white/50"
+                className="text-xs space-button"
               >
                 {action.label}
               </Button>

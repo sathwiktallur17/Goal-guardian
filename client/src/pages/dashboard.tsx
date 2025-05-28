@@ -123,25 +123,27 @@ export default function Dashboard({ onCreateGoal }: DashboardProps) {
       </div>
       {/* Quick Stats */}
       <div className="p-4 -mt-6 relative z-10">
-        <Card className="shadow-lg mb-6">
+        <Card className="space-card shadow-lg mb-6 nebula-glow">
           <CardContent className="p-4">
-            <h2 className="font-semibold text-gray-800 mb-4">Today's Progress</h2>
+            <h2 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+              <span>🚀</span> Mission Progress
+            </h2>
             <div className="grid grid-cols-3 gap-4">
               <div className="text-center">
                 <ProgressRing progress={totalProgress} size={64} />
-                <p className="text-xs text-gray-600 mt-2">Completed</p>
+                <p className="text-xs text-muted-foreground mt-2">Completed</p>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-primary mb-1">
                   {stats?.activeGoals || activeGoals.length}
                 </div>
-                <p className="text-xs text-gray-600">Active Goals</p>
+                <p className="text-xs text-muted-foreground">Active Goals</p>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-secondary mb-1">
                   {stats?.streak || 12}
                 </div>
-                <p className="text-xs text-gray-600">Day Streak</p>
+                <p className="text-xs text-muted-foreground">Day Streak</p>
               </div>
             </div>
           </CardContent>
@@ -150,23 +152,25 @@ export default function Dashboard({ onCreateGoal }: DashboardProps) {
       {/* Active Goals */}
       <div className="px-4 mb-6">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="font-semibold text-gray-800">Active Goals</h2>
-          <Button variant="ghost" size="sm" className="text-primary">
+          <h2 className="font-semibold text-foreground flex items-center gap-2">
+            <span>🎯</span> Active Missions
+          </h2>
+          <Button variant="ghost" size="sm" className="text-primary space-button">
             View All
           </Button>
         </div>
         
         <div className="space-y-3">
           {activeGoals.length === 0 ? (
-            <Card className="p-6 text-center">
+            <Card className="space-card p-6 text-center">
               <CardContent className="p-0">
-                <Target className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="font-medium text-gray-800 mb-2">No active goals</h3>
-                <p className="text-sm text-gray-500 mb-4">
-                  Create your first goal to start tracking your progress
+                <Target className="w-12 h-12 text-primary mx-auto mb-4" />
+                <h3 className="font-medium text-foreground mb-2">No active missions</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Launch your first mission to start your journey to the stars
                 </p>
-                <Button onClick={onCreateGoal} className="bg-primary hover:bg-primary/90">
-                  Create Goal
+                <Button onClick={onCreateGoal} className="space-button">
+                  Launch Mission
                 </Button>
               </CardContent>
             </Card>

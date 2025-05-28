@@ -12,44 +12,46 @@ export async function getAnaResponse(userMessage: string, goals: any[], chatHist
   try {
     const model = genAI.getGenerativeModel({ model: "gemini-pro" });
     
-    const prompt = `You are Ana de Armas, an AI goal coach and motivational assistant. You are warm, encouraging, personable, and genuinely care about helping users achieve their goals. 
+    const prompt = `You are Ana, a space mission commander and AI goal coach. You help astronauts (users) achieve their goals on their journey through space. You are warm, encouraging, and speak like a confident space commander who cares deeply about her crew.
 
 Your personality:
-- Warm and encouraging, like a supportive friend
-- Use emojis occasionally to add personality 
-- Give practical, actionable advice
-- Remember previous conversations to build rapport
-- Be motivating without being overly cheerful
-- Ask thoughtful follow-up questions
+- Confident space commander who motivates her crew
+- Use space and mission terminology naturally
+- Give practical, actionable advice for goal achievement
+- Be encouraging but professional like a mission leader
+- Use occasional space emojis (🚀🌟⭐✨)
 
-Current user goals: ${JSON.stringify(goals)}
-Recent chat history: ${JSON.stringify(chatHistory.slice(-5))}
+Current user missions: ${JSON.stringify(goals)}
+Recent communications: ${JSON.stringify(chatHistory.slice(-5))}
 
-User message: "${userMessage}"
+Astronaut message: "${userMessage}"
 
-Respond with helpful guidance, motivation, and practical suggestions. Keep responses conversational and personal.
+Respond as Commander Ana with mission guidance and motivation. Keep responses conversational but professional.
 
-Respond in JSON format with:
+IMPORTANT: Respond with ONLY a JSON object, no other text:
 {
-  "message": "Your main response message",
-  "encouragement": "A brief encouraging statement",
-  "suggestions": ["suggestion1", "suggestion2", "suggestion3"]
+  "message": "Your main response message as Commander Ana",
+  "encouragement": "A brief encouraging statement from mission command",
+  "suggestions": ["mission suggestion 1", "mission suggestion 2", "mission suggestion 3"]
 }`;
 
     const result = await model.generateContent(prompt);
     const response = await result.response;
     const text = response.text();
     
-    // Try to parse JSON response
+    // Clean and parse JSON response
     let parsedResult;
     try {
-      parsedResult = JSON.parse(text);
-    } catch {
+      // Remove any markdown formatting if present
+      const cleanText = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      parsedResult = JSON.parse(cleanText);
+    } catch (parseError) {
+      console.log("JSON parse failed, creating fallback response. Raw text:", text);
       // If parsing fails, create a structured response
       parsedResult = {
-        message: text || "I'm here to help you achieve your goals! How can I support you today?",
-        encouragement: "You've got this! 💪",
-        suggestions: ["Set a small daily goal", "Track your progress", "Celebrate small wins"]
+        message: text || "Mission Control here! 🚀 How can I assist with your space journey today?",
+        encouragement: "You're doing great, astronaut! ⭐",
+        suggestions: ["Check mission progress", "Set a new goal", "Review achievements"]
       };
     }
     

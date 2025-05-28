@@ -8,6 +8,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import {
   Form,
@@ -105,6 +106,9 @@ export default function CreateGoalDialog({ open, onOpenChange }: CreateGoalDialo
       <DialogContent className="max-w-sm mx-auto">
         <DialogHeader>
           <DialogTitle>Create New Goal</DialogTitle>
+          <DialogDescription>
+            Set up a new goal to track your progress in your space mission.
+          </DialogDescription>
         </DialogHeader>
         
         <Form {...form}>
