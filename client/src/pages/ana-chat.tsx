@@ -185,37 +185,31 @@ export default function AnaChat() {
         )}
       </div>
 
-      {/* ENHANCED CHAT INPUT - Fixed and Visible */}
-      <div className="fixed bottom-16 left-0 right-0 p-4 bg-gradient-to-t from-background via-background/95 to-background/80 backdrop-blur-xl border-t border-primary/30 z-30">
-        <div className="max-w-sm mx-auto">
-          <div className="flex items-center space-x-3 bg-card/90 backdrop-blur-md p-3 rounded-2xl border border-primary/40 shadow-2xl">
-            {/* Prominent input field */}
-            <input
-              type="text"
-              placeholder="💬 Message Commander Ana..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              onKeyPress={handleKeyPress}
-              className="flex-1 bg-transparent text-foreground placeholder-muted-foreground text-base px-2 py-2 outline-none"
-              disabled={sendMessageMutation.isPending}
-              style={{ minHeight: '40px' }}
-            />
-            
-            {/* Send button */}
-            <button
-              onClick={handleSendMessage}
-              disabled={!message.trim() || sendMessageMutation.isPending}
-              className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 rounded-xl p-3 border border-white/20 shadow-lg transition-all duration-300 disabled:opacity-50"
-            >
-              {sendMessageMutation.isPending ? (
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              ) : (
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                </svg>
-              )}
-            </button>
-          </div>
+      {/* Clean Chat Input */}
+      <div className="p-4 bg-card border-t border-border">
+        <div className="flex items-center space-x-3">
+          <input
+            type="text"
+            placeholder="Message Ana..."
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            onKeyPress={handleKeyPress}
+            className="flex-1 bg-input border border-border rounded-lg px-4 py-3 text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            disabled={sendMessageMutation.isPending}
+          />
+          <button
+            onClick={handleSendMessage}
+            disabled={!message.trim() || sendMessageMutation.isPending}
+            className="bg-primary hover:bg-primary/90 text-white p-3 rounded-lg transition-colors disabled:opacity-50"
+          >
+            {sendMessageMutation.isPending ? (
+              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            ) : (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            )}
+          </button>
         </div>
       </div>
     </div>
